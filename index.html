@@ -87,5 +87,23 @@
     <a href="https://c5cad419-65f8-48af-8d2b-a8a4ec70eb50.tunnel4.com/">Открыть Аркаду <span aria-hidden="true">→</span></a>
     <small>Галерея доступна, пока работает школьный сервер.</small>
   </main>
+  <script>
+    const link = document.querySelector("main a");
+    const currentPage = new URL(location.href);
+    if (/^\d+$/.test(currentPage.searchParams.get("play") || "")) {
+      location.replace(link.href);
+    } else {
+      // Open a fresh copy even when the entrance has been sitting in a tab since yesterday.
+      function refreshLink() {
+        const freshPage = new URL(location.pathname, location.origin);
+        freshPage.searchParams.set("play", String(Date.now()));
+        link.href = freshPage.href;
+      }
+      refreshLink();
+      window.addEventListener("pageshow", refreshLink);
+      link.addEventListener("click", refreshLink);
+      link.addEventListener("auxclick", refreshLink);
+    }
+  </script>
 </body>
 </html>
